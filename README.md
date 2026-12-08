@@ -1,98 +1,45 @@
-# From Discovery to Obsession: The Life Cycle of My Favorite Songs
+# From Obsession to Rediscovery: The Life Cycle of My Music Preferences
 
 ## DSA210 – Introduction to Data Science Project
 
 ### 1. Motivation
 
-Music is an important part of my daily life. When I discover a song that I particularly enjoy, I often listen to it repeatedly until my interest gradually decreases. However, some songs remain among my favorites for a long time, while others lose their appeal relatively quickly.
+When I discover a song that I particularly enjoy, I often listen to it repeatedly until my interest gradually decreases. However, after a certain period, I sometimes return to songs that I previously stopped listening to.
 
-This observation motivated me to investigate my personal music listening habits and understand how my interest in individual songs changes over time.
+This observation motivated me to investigate whether intensive listening is associated with a faster decline in interest and how long it takes me to rediscover previously enjoyed songs.
 
 ### 2. Project Objective
 
-The objective of this project is to analyze the life cycle of songs using my personal Spotify listening history.
+The objective of this project is to analyze the life cycle of my music preferences using my personal Spotify listening history from 2025 to 2026.
 
-The project aims to identify patterns in music consumption, from initial discovery and intensive listening to declining interest and potential rediscovery. It also investigates whether listening frequency, listening duration, and early listening behavior are associated with the longevity of my music preferences.
+The project focuses on listening intensity, declining listening frequency, periods of inactivity, and song rediscovery.
 
 ### 3. Research Questions
 
-- How long does a song remain among my frequently listened-to songs?
-- How many days does it take for a newly discovered song to reach its peak listening frequency?
-- Is intensive listening associated with a shorter listening lifespan?
-- Can early listening behavior indicate whether a song will remain a long-term favorite?
-- How frequently do I rediscover songs after long periods of inactivity?
-- Do my repetitive listening habits differ between weekdays and weekends?
+- Does intensive listening during the first week relate to a faster decline in listening frequency?
+- How long does it take me to return to a song after a period of inactivity?
+- Am I more likely to rediscover songs that I previously listened to frequently?
+- Does my skipping behavior change after periods of intensive listening?
 
 ### 4. Dataset
 
-The primary dataset will consist of my personal Spotify streaming history, requested directly from Spotify.
+The dataset was obtained through Spotify's Extended Streaming History service.
 
-The expected variables include:
+The analysis will be restricted to records from January 1, 2025, to the latest available date in 2026.
+
+The dataset includes:
 
 - Listening date and time
 - Track name
 - Artist name
-- Listening duration in milliseconds
+- Album name
+- Listening duration
+- Spotify track identifier
+- Skipping behavior
+- Shuffle status
 
-Additional variables will be included if available in the extended streaming history.
-
-Derived variables will include:
-
-- Total play count
-- First recorded listening date
-- Last recorded listening date
-- Observed listening lifespan
-- Peak listening day
-- Early listening frequency
-- Average listening duration
-- Rediscovery frequency
+Personal information, including IP addresses, will be removed before publishing the dataset.
 
 ### 5. Hypotheses
 
-**Hypothesis 1: Listening Intensity and Song Longevity**
-
-- H0: Early listening intensity is not associated with a song's observed listening lifespan.
-- H1: Higher early listening intensity is associated with a shorter observed listening lifespan.
-
-**Hypothesis 2: Early Listening Behavior**
-
-- H0: Early listening frequency is not associated with future listening frequency.
-- H1: Higher early listening frequency is associated with higher future listening frequency.
-
-**Hypothesis 3: Weekday and Weekend Listening Behavior**
-
-- H0: There is no significant difference in repetitive listening behavior between weekdays and weekends.
-- H1: There is a significant difference in repetitive listening behavior between weekdays and weekends.
-
-### 6. Methodology
-
-The project will consist of the following stages:
-
-1. Data Collection
-2. Data Cleaning and Preprocessing
-3. Feature Engineering
-4. Exploratory Data Analysis
-5. Hypothesis Testing
-6. Data Visualization
-7. Interpretation of Results
-
-Python libraries such as Pandas, NumPy, Matplotlib, Seaborn, and SciPy will be used throughout the analysis.
-
-### 7. Expected Outcomes
-
-This project is expected to provide insights into my music listening behavior, particularly the relationship between repeated exposure and sustained interest in individual songs.
-
-The analysis may reveal different listening patterns, including short-term obsessions, long-term favorites, and rediscovered songs.
-
-### 8. Project Status
-
-- [x] Project topic selection
-- [x] Research question development
-- [x] Spotify data request
-- [ ] Data collection completed
-- [ ] Data cleaning
-- [ ] Exploratory data analysis
-- [ ] Hypothesis testing
-- [ ] Final results and presentation
-
-The project is currently in the initial development stage, awaiting the requested Spotify listening history.
+**H1:** Songs with higher initial listening intensity experience
