@@ -1,45 +1,157 @@
+
 # From Obsession to Rediscovery: The Life Cycle of My Music Preferences
 
 ## DSA210 – Introduction to Data Science Project
+**Şira Nur Eroğlu**
 
-### 1. Motivation
+## 1. Motivation
 
 When I discover a song that I particularly enjoy, I often listen to it repeatedly until my interest gradually decreases. However, after a certain period, I sometimes return to songs that I previously stopped listening to.
 
-This observation motivated me to investigate whether intensive listening is associated with a faster decline in interest and how long it takes me to rediscover previously enjoyed songs.
+This observation motivated me to investigate whether intensive listening is associated with a faster decline in interest and whether early listening behavior can predict future music preferences.
 
-### 2. Project Objective
+## 2. Project Objective
 
-The objective of this project is to analyze the life cycle of my music preferences using my personal Spotify listening history from 2025 to 2026.
+The objective of this project is to analyze the life cycle of my music preferences using my personal Spotify streaming history from 2025 to 2026.
 
-The project focuses on listening intensity, declining listening frequency, periods of inactivity, and song rediscovery.
+The project focuses on initial listening intensity, listening persistence, and song return behavior.
 
-### 3. Research Questions
+## 3. Research Questions
 
-- Does intensive listening during the first week relate to a faster decline in listening frequency?
-- How long does it take me to return to a song after a period of inactivity?
-- Am I more likely to rediscover songs that I previously listened to frequently?
-- Does my skipping behavior change after periods of intensive listening?
+- Does intensive listening during the first week lead to shorter listening persistence?
+- How does listening persistence differ across initial listening intensity groups?
+- Can early listening behavior predict whether I will return to a song?
 
-### 4. Dataset
+## 4. Dataset
 
-The dataset was obtained through Spotify's Extended Streaming History service.
+The dataset was obtained directly from Spotify through its Extended Streaming History feature.
 
-The analysis will be restricted to records from January 1, 2025, to the latest available date in 2026.
+**Observation period:** January 1, 2025 – December 6, 2026.
 
-The dataset includes:
+| Dataset characteristic | Value |
+|---|---:|
+| Original records | 27,785 |
+| Records within the selected period | 27,784 |
+| Cleaned music records | 27,737 |
+| Valid listening events | 12,997 |
+| Unique tracks | 1,532 |
+| Eligible tracks for main analysis | 1,452 |
 
-- Listening date and time
-- Track name
-- Artist name
-- Album name
-- Listening duration
-- Spotify track identifier
-- Skipping behavior
-- Shuffle status
+Listening events shorter than 30 seconds were excluded. Duplicate records and invalid entries were removed during preprocessing.
 
-Personal information, including IP addresses, will be removed before publishing the dataset.
+## 5. Methodology
 
-### 5. Hypotheses
+### Data Preprocessing
 
-**H1:** Songs with higher initial listening intensity experience
+- Combining Spotify JSON files
+- Filtering records by year
+- Removing duplicate and invalid records
+- Converting timestamps and listening durations
+- Selecting relevant variables
+
+### Exploratory Data Analysis
+
+- Most frequently played songs
+- Initial listening intensity
+- Listening persistence
+- Song return distribution
+- Comparison of listening intensity groups
+
+### Feature Engineering
+
+The analysis includes the following features:
+
+- First-week play count
+- First-week listening duration
+- Number of active listening days
+- Listening persistence
+- Song return status
+
+Only songs with at least 60 days of available observation time were included in the main analysis.
+
+## 6. Hypothesis Testing
+
+**Null Hypothesis (H0):** Initial listening intensity has no negative association with listening persistence.
+
+**Alternative Hypothesis (H1):** Higher initial listening intensity is associated with shorter listening persistence.
+
+Spearman correlation and the Kruskal-Wallis test were used to investigate the relationship.
+
+| Statistical result | Value |
+|---|---:|
+| Spearman correlation | 0.4418 |
+| One-sided p-value for the original hypothesis | 1.0 |
+| Exploratory two-sided p-value | 2.02 × 10⁻⁷⁰ |
+| Kruskal-Wallis statistic | 224.7143 |
+| Kruskal-Wallis p-value | 1.60 × 10⁻⁴⁹ |
+
+The original hypothesis was not supported. Instead, the exploratory analysis revealed a positive association between initial listening intensity and listening persistence.
+
+### Listening Persistence by Intensity Group
+
+| Group | Number of songs | Average persistence |
+|---|---:|---:|
+| Low (1–3 plays) | 1,282 | 9.80 days |
+| Medium (4–10 plays) | 127 | 29.29 days |
+| High (11+ plays) | 43 | 40.71 days |
+
+## 7. Machine Learning
+
+A Logistic Regression model was developed to predict song return behavior using early listening features.
+
+The dataset was divided into an 80% training set and a 20% testing set. StandardScaler was applied through a machine learning pipeline.
+
+### Model Performance
+
+| Metric | Result |
+|---|---:|
+| Accuracy | 68.73% |
+| Precision | 71.19% |
+| Recall | 36.21% |
+| F1-score | 0.48 |
+| ROC-AUC | 0.709 |
+| Baseline accuracy | 60.14% |
+
+The model outperformed the majority-class baseline by 8.59 percentage points. However, its relatively low recall indicates difficulty in identifying all songs that will be revisited.
+
+## 8. Key Findings
+
+- Higher initial listening intensity was associated with longer listening persistence.
+- The original expectation that intensive listening leads to faster loss of interest was not supported.
+- Among the 1,452 eligible songs, 578 were classified as returned songs and 874 as non-returned songs.
+- Early listening behavior provided useful but limited information for predicting song return behavior.
+
+## 9. Limitations
+
+- The dataset represents a single individual's listening behavior.
+- The first recorded listening event may not represent the actual discovery date.
+- Listening persistence is an indirect measure of interest.
+- External factors such as mood and Spotify recommendations were not included.
+- Listening intensity groups have unequal sample sizes.
+- The predictive model has relatively low recall.
+- Statistical associations do not establish causality.
+
+## 10. Conclusion
+
+Contrary to my initial expectation, frequently played songs tended to remain part of my listening behavior for longer periods.
+
+The machine learning results also suggest that early listening patterns can provide useful information about future listening behavior, although they cannot fully explain individual music preferences.
+
+## 11. Repository Contents
+
+- [Spotify_Analysis.ipynb](Spotify_Analysis.ipynb): Data preprocessing, exploratory analysis, statistical tests, visualizations, and machine learning.
+- [spotify_cleaned.csv](spotify_cleaned.csv): Cleaned Spotify listening data.
+- [spotify_dataset.csv](spotify_dataset.csv): Processed Spotify dataset.
+- README.md: Project overview, methodology, findings, and conclusion.
+
+## 12. Tools and Libraries
+
+- Python
+- Google Colab
+- Pandas
+- NumPy
+- Matplotlib
+- Seaborn
+- SciPy
+- Scikit-learn
+- GitHub
