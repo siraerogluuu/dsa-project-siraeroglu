@@ -71,6 +71,8 @@ Only songs with at least 60 days of available observation time were included in 
 
 ## 6. Hypothesis Testing
 
+![Listening Intensity and Persistence](persistence.png)
+
 **Null Hypothesis (H0):** Initial listening intensity has no negative association with listening persistence.
 
 **Alternative Hypothesis (H1):** Higher initial listening intensity is associated with shorter listening persistence.
@@ -96,6 +98,10 @@ The original hypothesis was not supported. Instead, the exploratory analysis rev
 | High (11+ plays) | 43 | 40.71 days |
 
 ## 7. Machine Learning
+
+### Confusion Matrix
+
+![Confusion Matrix](confusion_matrix.png)
 
 A Logistic Regression model was developed to predict song return behavior using early listening features.
 
