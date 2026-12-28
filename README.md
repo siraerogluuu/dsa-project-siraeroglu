@@ -73,6 +73,25 @@ Only songs with at least 60 days of available observation time were included in 
 
 ![Listening Intensity and Persistence](download.png)
 
+### Listening Intensity and Persistence
+
+![Listening Persistence](persistence.png)
+
+### Listening Frequency Decline
+
+![Listening Decline](decline.png)
+
+### Comparison Across Listening Intensity Groups
+
+| Intensity Group | Number of Songs | Average Persistence (Days) | Median Persistence (Days) | Average Decline (%) | Average Later Plays |
+|---|---:|---:|---:|---:|---:|
+| Low | 1282 | 9.80 | 0.00 | 87.87 | 1.24 |
+| Medium | 127 | 29.29 | 33.00 | 84.67 | 6.71 |
+| High | 43 | 40.71 | 44.71 | 88.36 | 15.16 |
+
+![Listening Persistence by Intensity Group](boxplot.png)
+
+Songs with higher initial listening intensity showed longer average listening persistence. The high-intensity group had an average persistence of 40.71 days, compared to 9.80 days in the low-intensity group. This finding contradicts the original hypothesis and suggests a positive association between initial listening intensity and subsequent listening persistence.
 **Null Hypothesis (H0):** Initial listening intensity has no negative association with listening persistence.
 
 **Alternative Hypothesis (H1):** Higher initial listening intensity is associated with shorter listening persistence.
@@ -99,6 +118,38 @@ The original hypothesis was not supported. Instead, the exploratory analysis rev
 
 ## 7. Machine Learning
 
+
+### Song Return Distribution
+
+![Song Return Distribution](return_distribution.png)
+
+| Listening Behavior | Number of Songs | Percentage |
+|---|---:|---:|
+| No Return | 874 | 60.19% |
+| Return | 578 | 39.81% |
+| Total | 1452 | 100% |
+
+### Training and Testing Dataset
+
+| Dataset | Number of Songs |
+|---|---:|
+| Training Set | 1161 |
+| Testing Set | 291 |
+
+### Classification Report
+
+| Class | Precision | Recall | F1-Score | Support |
+|---|---:|---:|---:|---:|
+| No Return | 0.68 | 0.90 | 0.78 | 175 |
+| Return | 0.71 | 0.36 | 0.48 | 116 |
+| Macro Average | 0.70 | 0.63 | 0.63 | 291 |
+| Weighted Average | 0.69 | 0.69 | 0.66 | 291 |
+
+### Confusion Matrix
+
+![Confusion Matrix](confusion_matrix.png)
+
+The model correctly classified 200 out of 291 songs in the test dataset. Although the model achieved higher accuracy than the majority-class baseline, its relatively low recall for returning songs indicates that predicting song returns remains challenging.
 ### Confusion Matrix
 
 ![Confusion Matrix](download%20%281%29.png)
