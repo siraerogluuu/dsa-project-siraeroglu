@@ -4,11 +4,19 @@
 ## DSA210 – Introduction to Data Science Project
 **Şira Nur Eroğlu**
 
+
+
+
 ## 1. Motivation
+
+
 
 When I discover a song that I particularly enjoy, I often listen to it repeatedly until my interest gradually decreases. However, after a certain period, I sometimes return to songs that I previously stopped listening to.
 
 This observation motivated me to investigate whether intensive listening is associated with a faster decline in interest and whether early listening behavior can predict future music preferences.
+
+
+
 
 ## 2. Project Objective
 
@@ -16,15 +24,24 @@ The objective of this project is to analyze the life cycle of my music preferenc
 
 The project focuses on initial listening intensity, listening persistence, and song return behavior.
 
+
+
+
 ## 3. Research Questions
 
 - Does intensive listening during the first week lead to shorter listening persistence?
 - How does listening persistence differ across initial listening intensity groups?
 - Can early listening behavior predict whether I will return to a song?
 
+
+
+
 ## 4. Dataset
 
 The dataset was obtained directly from Spotify through its Extended Streaming History feature.
+
+
+
 
 **Observation period:** January 1, 2025 – December 6, 2026.
 
@@ -39,6 +56,9 @@ The dataset was obtained directly from Spotify through its Extended Streaming Hi
 
 Listening events shorter than 30 seconds were excluded. Duplicate records and invalid entries were removed during preprocessing.
 
+
+
+
 ## 5. Methodology
 
 ### Data Preprocessing
@@ -49,6 +69,8 @@ Listening events shorter than 30 seconds were excluded. Duplicate records and in
 - Converting timestamps and listening durations
 - Selecting relevant variables
 
+
+
 ### Exploratory Data Analysis
 
 - Most frequently played songs
@@ -56,6 +78,8 @@ Listening events shorter than 30 seconds were excluded. Duplicate records and in
 - Listening persistence
 - Song return distribution
 - Comparison of listening intensity groups
+
+
 
 ### Feature Engineering
 
@@ -68,6 +92,8 @@ The analysis includes the following features:
 - Song return status
 
 Only songs with at least 60 days of available observation time were included in the main analysis.
+
+
 
 ## 6. Hypothesis Testing
 
@@ -91,11 +117,16 @@ Only songs with at least 60 days of available observation time were included in 
 ![Listening Persistence by Intensity Group](boxplot.png)
 
 Songs with higher initial listening intensity showed longer average listening persistence. The high-intensity group had an average persistence of 40.71 days, compared to 9.80 days in the low-intensity group. This finding contradicts the original hypothesis and suggests a positive association between initial listening intensity and subsequent listening persistence.
+
+
 **Null Hypothesis (H0):** Initial listening intensity has no negative association with listening persistence.
 
 **Alternative Hypothesis (H1):** Higher initial listening intensity is associated with shorter listening persistence.
 
 Spearman correlation and the Kruskal-Wallis test were used to investigate the relationship.
+
+
+
 
 | Statistical result | Value |
 |---|---:|
@@ -107,7 +138,13 @@ Spearman correlation and the Kruskal-Wallis test were used to investigate the re
 
 The original hypothesis was not supported. Instead, the exploratory analysis revealed a positive association between initial listening intensity and listening persistence.
 
+
+
+
 ### Listening Persistence by Intensity Group
+
+
+
 
 | Group | Number of songs | Average persistence |
 |---|---:|---:|
@@ -115,12 +152,21 @@ The original hypothesis was not supported. Instead, the exploratory analysis rev
 | Medium (4–10 plays) | 127 | 29.29 days |
 | High (11+ plays) | 43 | 40.71 days |
 
+
+
+
 ## 7. Machine Learning
 
 
 ### Song Return Distribution
 
+
+
+
 ![Song Return Distribution](return_distribution.png)
+
+
+
 
 | Listening Behavior | Number of Songs | Percentage |
 |---|---:|---:|
@@ -155,11 +201,17 @@ The model correctly classified 200 out of 291 songs in the test dataset. Althoug
 
 ![Confusion Matrix](download%20%281%29.png)
 
+
+
+
+
 A Logistic Regression model was developed to predict song return behavior using early listening features.
 
 The dataset was divided into an 80% training set and a 20% testing set. StandardScaler was applied through a machine learning pipeline.
 
 ### Model Performance
+
+
 
 | Metric | Result |
 |---|---:|
@@ -172,12 +224,17 @@ The dataset was divided into an 80% training set and a 20% testing set. Standard
 
 The model outperformed the majority-class baseline by 8.59 percentage points. However, its relatively low recall indicates difficulty in identifying all songs that will be revisited.
 
+
+
 ## 8. Key Findings
 
 - Higher initial listening intensity was associated with longer listening persistence.
 - The original expectation that intensive listening leads to faster loss of interest was not supported.
 - Among the 1,452 eligible songs, 578 were classified as returned songs and 874 as non-returned songs.
 - Early listening behavior provided useful but limited information for predicting song return behavior.
+
+
+
 
 ## 9. Limitations
 
@@ -189,11 +246,15 @@ The model outperformed the majority-class baseline by 8.59 percentage points. Ho
 - The predictive model has relatively low recall.
 - Statistical associations do not establish causality.
 
+
+
 ## 10. Conclusion
 
 Contrary to my initial expectation, frequently played songs tended to remain part of my listening behavior for longer periods.
 
 The machine learning results also suggest that early listening patterns can provide useful information about future listening behavior, although they cannot fully explain individual music preferences.
+
+
 
 ## 11. Repository Contents
 
@@ -201,6 +262,9 @@ The machine learning results also suggest that early listening patterns can prov
 - [spotify_cleaned.csv](spotify_cleaned.csv): Cleaned Spotify listening data.
 - [spotify_dataset.csv](spotify_dataset.csv): Processed Spotify dataset.
 - README.md: Project overview, methodology, findings, and conclusion.
+
+
+
 
 ## 12. Tools and Libraries
 
