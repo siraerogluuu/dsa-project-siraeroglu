@@ -71,7 +71,6 @@ Only songs with at least 60 days of available observation time were included in 
 
 ## 6. Hypothesis Testing
 
-![Listening Intensity and Persistence](download.png)
 
 ### Listening Intensity and Persistence
 
