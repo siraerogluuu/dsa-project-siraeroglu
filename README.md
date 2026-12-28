@@ -146,10 +146,10 @@ The original hypothesis was not supported. Instead, the exploratory analysis rev
 
 ### Confusion Matrix
 
-![Confusion Matrix](confusion_matrix.png)
+
 
 The model correctly classified 200 out of 291 songs in the test dataset. Although the model achieved higher accuracy than the majority-class baseline, its relatively low recall for returning songs indicates that predicting song returns remains challenging.
-### Confusion Matrix
+
 
 ![Confusion Matrix](download%20%281%29.png)
 
